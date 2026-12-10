@@ -70,18 +70,7 @@ Oyun bitince kelime ekleriyle ve anlamıyla açılır.
 
 ## Tasarım
 
-Dokunsal, basılabilir bir arayüz: 2px mürekkep kenarlıklar, bulanıksız sert gölgeler, hafif eğik çıkartma etiketler ve izometrik çizimler. Emoji ve gradyan yok.
-
-- **Font:** [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk), başlıktan oyun harflerine kadar tek font.
-- **Renkler:** İznik çinilerinden esinlenen palet.
-
-| | Açık | Koyu ("Sıcak gece") |
-|---|---|---|
-| Ana renk | ![#0B6E79](https://img.shields.io/badge/-0B6E79-0B6E79) | ![#4DB3BC](https://img.shields.io/badge/-4DB3BC-4DB3BC) |
-| Doğru | ![#2A9A5E](https://img.shields.io/badge/-2A9A5E-2A9A5E) | ![#45B374](https://img.shields.io/badge/-45B374-45B374) |
-| Var, yeri başka | ![#D29B2A](https://img.shields.io/badge/-D29B2A-D29B2A) | ![#D9A93A](https://img.shields.io/badge/-D9A93A-D9A93A) |
-| Yanlış | ![#B8432F](https://img.shields.io/badge/-B8432F-B8432F) | ![#D8664F](https://img.shields.io/badge/-D8664F-D8664F) |
-| Mürekkep | ![#12263A](https://img.shields.io/badge/-12263A-12263A) | ![#CFC5B4](https://img.shields.io/badge/-CFC5B4-CFC5B4) |
+Dokunsal, basılabilir bir arayüz: mürekkep kenarlıklar, sert gölgeler, hafif eğik etiketler ve izometrik çizimler. Renkler İznik çinilerinden esinlendi; tek font [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk). Açık temanın yanında sıcak tonlu bir koyu tema var.
 
 ---
 

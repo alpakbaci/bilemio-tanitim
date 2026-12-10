@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="gorseller/logo.svg" alt="bilemio logosu" width="88">
+
 # bilemio
 
 **Günlük Türkçe kelime ve bilgi oyunları.**
@@ -25,7 +27,7 @@ Her gün üç oyun, herkese aynı bulmaca. Ücretsiz, üyeliksiz, tarayıcıda.
   <tr>
     <td align="center" width="33%"><img src="gorseller/ekle.png" alt="Ekle oyun tahtası" width="260"></td>
     <td align="center" width="33%"><img src="gorseller/beslik.png" alt="Beşlik oyun tahtası" width="260"></td>
-    <td align="center" width="33%"><img src="gorseller/abece.png" alt="Abece açılış ekranı" width="260"></td>
+    <td align="center" width="33%"><img src="gorseller/abece.png" alt="Abece oyun ekranı" width="260"></td>
   </tr>
   <tr>
     <td valign="top"><b><a href="https://bilemio.com/ekle">Ekle</a></b><br>Kök belli, doğru ekleri sırayla diz. 10 ek taşı, 5 deneme, süre yok.</td>
@@ -42,7 +44,12 @@ Ekle başka bir dildeki oyunun çevirisi değil; Türkçenin **sondan eklemeli**
 KÖY · LÜ · LER · İMİZ   →   köylülerimiz: bizim köyden olan insanlarımız
 ```
 
-Her tahminden sonra taşlar renklenir: yeşil doğru yerde, sarı kelimede var ama yeri başka, soluk kelimede yok. Tepside her zaman 10 taş vardır, böylece taş sayısı kelimenin uzunluğunu ele vermez. Çeldiriciler de rastgele değildir: aynı yere aday olan, köke takılınca gerçek bir kelime kuran ekler (`-LÜ` yerine `-SÜZ`) ve ünlü uyumu ikizleri (`-LER` / `-LAR`). Oyun bitince kelime ekleriyle ve anlamıyla açılır.
+Her tahminden sonra taşlar renklenir: yeşil doğru yerde, sarı kelimede var ama yeri başka, soluk kelimede yok. Tepside her zaman 10 taş vardır, böylece taş sayısı kelimenin uzunluğunu ele vermez. Çeldiriciler de rastgele değildir:
+
+- **Köke takılınca gerçek kelime kuranlar.** `KÖY` için `-LÜK` (köylük), `-DE` (köyde) ve `-DEN` (köyden) de anlamlıdır; oyuncu hangisinin bu kelimeye ait olduğunu düşünmek zorunda kalır.
+- **Ünlü uyumu ikizleri.** Doğru ek `-LER` ise tepside `-LAR` da durur.
+
+Oyun bitince kelime ekleriyle ve anlamıyla açılır.
 
 ---
 
@@ -63,13 +70,24 @@ Her tahminden sonra taşlar renklenir: yeşil doğru yerde, sarı kelimede var a
 
 ## Nasıl çalışıyor
 
+Bir Beşlik tahmininin yolculuğu: cevap sunucuda kalır, tarayıcıya sadece renkler döner.
+
 ```mermaid
-flowchart LR
-    A[Tarayıcı] -->|sayfa| B[Next.js 16<br/>Vercel · Frankfurt]
-    A -->|oyun hamlesi<br/>RPC| C[(Supabase<br/>Postgres · Frankfurt)]
-    C -->|sonuç: doğru / yanlış / renkler| A
-    B -->|arşiv, site haritası| D[İçerik dosyaları]
-    E[İçerik hazırlığı<br/>kontrol + doğrulama scriptleri] -->|yükleme| C
+sequenceDiagram
+    autonumber
+    actor O as Oyuncu
+    participant T as Tarayıcı
+    participant S as Supabase (Postgres)
+    O->>T: Sayfayı açar
+    T->>S: Bugünün oyunu
+    S-->>T: Oyun no, tarih, önceki tahminler (cevap yok)
+    O->>T: "LAMBA" yazar
+    T->>S: Tahmin: LAMBA
+    Note over S: Sözlükte var mı?<br/>Hak kaldı mı?<br/>Cevapla karşılaştır
+    S-->>T: Renkler: ⬛🟩🟩⬛🟩
+    O->>T: "RAMPA" yazar
+    T->>S: Tahmin: RAMPA
+    S-->>T: Bildin! Cevap ve günün kıyası artık açık
 ```
 
 Birkaç mühendislik kararı:

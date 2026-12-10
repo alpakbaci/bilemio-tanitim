@@ -68,39 +68,6 @@ Oyun bitince kelime ekleriyle ve anlamıyla açılır.
 
 ---
 
-## Nasıl çalışıyor
-
-Bir Beşlik tahmininin yolculuğu: cevap sunucuda kalır, tarayıcıya sadece renkler döner.
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor O as Oyuncu
-    participant T as Tarayıcı
-    participant S as Supabase (Postgres)
-    O->>T: Sayfayı açar
-    T->>S: Bugünün oyunu
-    S-->>T: Oyun no, tarih, önceki tahminler (cevap yok)
-    O->>T: "LAMBA" yazar
-    T->>S: Tahmin: LAMBA
-    Note over S: Sözlükte var mı?<br/>Hak kaldı mı?<br/>Cevapla karşılaştır
-    S-->>T: Renkler: ⬛🟩🟩⬛🟩
-    O->>T: "RAMPA" yazar
-    T->>S: Tahmin: RAMPA
-    S-->>T: Bildin! Cevap ve günün kıyası artık açık
-```
-
-Birkaç mühendislik kararı:
-
-- **Cevap oyun bitmeden tarayıcıya gitmez.** Her tahmin sunucuda kontrol edilir; tarayıcı sadece sonucu (renkler, doğru/yanlış) görür. Abece'nin soruları bile "Başla"ya basılmadan gelmez, sayaç sunucuda tutulur.
-- **Türkçe harf işleme her iki tarafta birebir aynı.** `i/İ`, `ı/I` ve şapkalı harfler hem TypeScript'te hem Postgres'te aynı kurallarla normalleştirilir; iki taraf testlerle karşılaştırılır. `"i".toUpperCase()` hatası burada yok.
-- **Anonim kimlik ilk hamlede açılır**, ilk ziyarette değil. Siteye bakıp çıkan kimse veritabanında iz bırakmaz.
-- **Yönetim paneli yok.** İçerik dosyalarda hazırlanır, elle kontrol edilir, doğrulama scriptinden geçer ve script ile yüklenir. Site çalışırken hiçbir yapay zekâ servisine bağlanmaz.
-- **Beşlik sözlüğü** açık kaynak Türkçe dil işleme kütüphanesi [Zemberek](https://github.com/ahmetaa/zemberek-nlp)'ten üretilir; günün cevapları ayrıca elle seçilmiş bir listeden gelir.
-- **Çerezsiz ölçüm.** Ziyaret istatistikleri çerez kullanmadan tutulur; reklam ya da izleme çerezi yok.
-
----
-
 ## Tasarım
 
 Dokunsal, basılabilir bir arayüz: 2px mürekkep kenarlıklar, bulanıksız sert gölgeler, hafif eğik çıkartma etiketler ve izometrik çizimler. Emoji ve gradyan yok.
@@ -134,8 +101,12 @@ Dokunsal, basılabilir bir arayüz: 2px mürekkep kenarlıklar, bulanıksız ser
 
 <div align="center">
 
+**Yapan: [Alp Akbaci](https://www.linkedin.com/in/alp-akbaci/)**
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Alp_Akbaci-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/alp-akbaci/)
+
 Bu repo bilemio'nun tanıtım sayfasıdır; oyunun kaynak kodu ve içeriği (sorular, bulmacalar, kelime listeleri) özeldir.<br>
-© 2026 bilemio · Tüm hakları saklıdır.
+© 2026 Alp Akbaci · Tüm hakları saklıdır.
 
 **[bilemio.com](https://bilemio.com)** · [Nasıl oynanır](https://bilemio.com/nasil-oynanir) · [İletişim](https://bilemio.com/iletisim)
 
